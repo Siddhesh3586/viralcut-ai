@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>VIRALCUT AI — Long Videos In. Viral Clips Out.</title>
   <meta name="description" content="Paste a long video link and VIRALCUT AI finds the best moments and turns them into scroll-stopping vertical clips." />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#100f0e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VIRALCUT AI — Long Videos In. Viral Clips Out." />
+  <meta property="og:description" content="Paste a long video link and VIRALCUT AI finds the best moments and turns them into scroll-stopping vertical clips." />
+  <meta property="og:url" content="https://siddhesh3586.github.io/viralcut-ai/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23100f0e'/%3E%3Cpath d='M14 12l18 40 18-40h-11L32 31 25 12z' fill='%23ff4b26'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23ffb224'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -90,11 +96,11 @@
 
           <div class="toggle-row">
             <span>Subtitles</span>
-            <button class="switch on" id="subtitleToggle" type="button" aria-label="Toggle subtitles"></button>
+            <button class="switch on" id="subtitleToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle subtitles"></button>
           </div>
           <div class="toggle-row">
             <span>AI face tracking</span>
-            <button class="switch on" id="faceToggle" type="button" aria-label="Toggle face tracking"></button>
+            <button class="switch on" id="faceToggle" type="button" role="switch" aria-checked="true" aria-label="Toggle face tracking"></button>
           </div>
 
           <label class="rights">
@@ -207,7 +213,7 @@
       <button type="button" data-nav="profile"><span>👤</span>Profile</button>
     </nav>
 
-    <div class="toast" id="toast" role="status"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
   <script src="config.js"></script>

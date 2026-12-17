@@ -49,11 +49,26 @@ function saveAll() {
   store.set("viralcut-credits", credits);
   renderStats();
 }
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el, to, prefix = "") {
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  if (REDUCED_MOTION || from === to) { el.textContent = prefix + to; return; }
+  const start = performance.now(), dur = 750;
+  const tick = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(from + (to - from) * eased);
+    if (p < 1 && Number(el.dataset.v) === to) requestAnimationFrame(tick);
+    else el.textContent = prefix + to;
+  };
+  requestAnimationFrame(tick);
+}
 function renderStats() {
-  $("creditsBadge").textContent = `⚡ ${credits}`;
-  $("profileCredits").textContent = credits;
-  $("profileProjects").textContent = projects.length;
-  $("profileClips").textContent = clips.length;
+  countUp($("creditsBadge"), credits, "⚡ ");
+  countUp($("profileCredits"), credits);
+  countUp($("profileProjects"), projects.length);
+  countUp($("profileClips"), clips.length);
 }
 
 // ---------- navigation ----------
@@ -70,9 +85,12 @@ document.querySelectorAll("[data-nav]").forEach((el) =>
 // ---------- option chips & toggles ----------
 document.querySelectorAll("[data-group]").forEach((group) => {
   group.querySelectorAll("button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", btn.classList.contains("selected") ? "true" : "false");
     btn.addEventListener("click", () => {
-      group.querySelectorAll("button").forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
+      group.querySelectorAll("button").forEach((b) => {
+        b.classList.remove("selected"); b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("selected"); btn.setAttribute("aria-pressed", "true");
       const key = group.dataset.group;
       const value = btn.dataset.value;
       state[key] = ["clipCount", "duration"].includes(key) ? Number(value) : value;
@@ -84,6 +102,7 @@ function wireToggle(id, key) {
   $(id).addEventListener("click", () => {
     state[key] = !state[key];
     $(id).classList.toggle("on", state[key]);
+    $(id).setAttribute("aria-checked", state[key] ? "true" : "false");
   });
 }
 wireToggle("subtitleToggle", "subtitles");
@@ -347,7 +366,7 @@ function renderClips() {
     ? `${clips.length} clip${clips.length === 1 ? "" : "s"} ranked by viral score.`
     : "Generated clips will appear here.";
   list.innerHTML = clips.map((clip, i) => `
-    <article class="clip-card">
+    <article class="clip-card" style="animation-delay:${Math.min(i,8)*0.09}s">
       <div class="clip-media">
         ${clip.srcUrl
           ? `<video src="${escapeHtml(clip.srcUrl)}" poster="${escapeHtml(clip.thumbnail || "")}" controls playsinline preload="metadata"></video>`
@@ -358,6 +377,8 @@ function renderClips() {
         <h3>${escapeHtml(clip.title || `Clip ${i + 1}`)}</h3>
         <p class="clip-meta">${clip.duration ? `${clip.duration}s · ` : ""}${escapeHtml(clip.timestamps || "AI-selected moment")}</p>
         ${clip.description ? `<p class="clip-desc">${escapeHtml(clip.description)}</p>` : ""}
+        ${Number.isFinite(Number(clip.viralScore)) && clip.viralScore != null
+          ? `<div class="score-bar" role="img" aria-label="Viral score ${Number(clip.viralScore)} out of 100"><i style="--w:${Math.min(100, Math.max(0, Number(clip.viralScore)))}%"></i></div>` : ""}
         <div class="clip-actions">
           <button class="btn primary" data-action="download" data-index="${i}">⬇ Download</button>
           <button class="btn ghost" data-action="edit" data-index="${i}">✂️ Edit</button>
@@ -482,7 +503,7 @@ function renderProjects() {
   const list = $("projectList");
   $("projectsEmpty").style.display = projects.length ? "none" : "";
   list.innerHTML = projects.map((project, i) => `
-    <button class="project-card" type="button" data-index="${i}">
+    <button class="project-card" type="button" data-index="${i}" style="animation-delay:${Math.min(i,8)*0.08}s">
       ${project.thumbnail ? `<img src="${escapeHtml(project.thumbnail)}" alt="" loading="lazy" />` : ""}
       <span>
         <strong>${escapeHtml(project.title || "Untitled video")}</strong>
