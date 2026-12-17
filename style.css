@@ -128,6 +128,7 @@ input:focus,select:focus{border-color:var(--amber);transform:translateY(-1px);
 .hint.error{color:var(--red)}
 .hint.ok{color:var(--mint)}
 
+.video-preview[hidden]{display:none}
 .video-preview{display:flex;gap:14px;align-items:center;margin-top:16px;
   background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:12px;
   animation:rise .55s var(--spring) both}
