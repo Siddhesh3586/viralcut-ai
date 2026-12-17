@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VIRALCUT AI — Long Videos In. Viral Clips Out.</title>
+  <meta name="description" content="Paste a long video link and VIRALCUT AI finds the best moments and turns them into scroll-stopping vertical clips." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="desktop-note" aria-hidden="true">
+    <h2>VIRALCUT <span>AI</span></h2>
+    <p>Long Videos In. Viral Clips Out.</p>
+    <p class="desktop-sub">Designed strictly for mobile.<br />Open this page on your phone for the full experience — or use the live preview.</p>
+  </div>
+
+  <div class="phone">
+    <header class="app-header">
+      <a class="logo" href="#" data-nav="home">VIRALCUT <span>AI</span></a>
+      <div class="header-right">
+        <span class="credits" id="creditsBadge" title="Credits remaining">⚡ 50</span>
+        <button class="avatar" data-nav="profile" aria-label="Profile">S</button>
+      </div>
+    </header>
+
+    <main class="screens">
+      <!-- HOME -->
+      <section class="screen active" id="screen-home">
+        <p class="eyebrow">AI VIDEO CLIPPING STUDIO</p>
+        <h1>Turn Long Videos Into <span class="grad">Viral Shorts.</span></h1>
+        <p class="subtitle">Your AI editor finds the best moments and turns them into scroll-stopping clips.</p>
+
+        <div class="card">
+          <label class="field-label" for="videoUrl">Video URL</label>
+          <div class="url-row">
+            <input id="videoUrl" type="url" inputmode="url" autocomplete="off"
+              placeholder="Paste YouTube or direct video URL" />
+            <button class="btn ghost small" id="pasteBtn" type="button">Paste</button>
+          </div>
+          <p class="hint" id="urlHint">YouTube, Twitch, Vimeo, Drive or a direct MP4 link you have rights to use.</p>
+
+          <div class="video-preview" id="videoPreview" hidden>
+            <img id="videoThumb" alt="Video thumbnail" />
+            <div>
+              <strong id="videoTitle">Video found</strong>
+              <small id="videoMeta">Ready to analyze</small>
+            </div>
+          </div>
+
+          <label class="field-label">Number of clips</label>
+          <div class="chips" data-group="clipCount">
+            <button type="button" data-value="3">3</button>
+            <button type="button" data-value="5" class="selected">5</button>
+            <button type="button" data-value="10">10</button>
+          </div>
+
+          <label class="field-label">Clip duration</label>
+          <div class="chips" data-group="duration">
+            <button type="button" data-value="15">15s</button>
+            <button type="button" data-value="30" class="selected">30s</button>
+            <button type="button" data-value="45">45s</button>
+            <button type="button" data-value="60">60s</button>
+            <button type="button" data-value="90">90s</button>
+          </div>
+
+          <label class="field-label">Aspect ratio</label>
+          <div class="chips" data-group="ratio">
+            <button type="button" data-value="9:16" class="selected">9:16</button>
+            <button type="button" data-value="1:1">1:1</button>
+            <button type="button" data-value="16:9">16:9</button>
+          </div>
+
+          <label class="field-label" for="language">Caption language</label>
+          <select id="language">
+            <option value="en" selected>English</option>
+            <option value="hi">Hindi</option>
+            <option value="hinglish">Hinglish</option>
+            <option value="es">Spanish</option>
+            <option value="auto">Auto-detect</option>
+          </select>
+
+          <label class="field-label">Subtitle style</label>
+          <div class="style-grid" data-group="subtitleStyle">
+            <button type="button" data-value="bold" class="selected"><span class="cap cap-bold">BOLD POP</span>Bold</button>
+            <button type="button" data-value="minimal"><span class="cap cap-minimal">Minimal</span>Minimal</button>
+            <button type="button" data-value="highlight"><span class="cap cap-highlight">Word <b>highlight</b></span>Highlight</button>
+            <button type="button" data-value="podcast"><span class="cap cap-podcast">Podcast Pro</span>Podcast</button>
+          </div>
+
+          <div class="toggle-row">
+            <span>Subtitles</span>
+            <button class="switch on" id="subtitleToggle" type="button" aria-label="Toggle subtitles"></button>
+          </div>
+          <div class="toggle-row">
+            <span>AI face tracking</span>
+            <button class="switch on" id="faceToggle" type="button" aria-label="Toggle face tracking"></button>
+          </div>
+
+          <label class="rights">
+            <input type="checkbox" id="rightsCheck" />
+            <span>I own this video or have permission to clip and reuse it.</span>
+          </label>
+
+          <button class="btn primary big" id="generateBtn" type="button">GENERATE AI CLIPS ✨</button>
+          <p class="api-status" id="apiStatus">Checking AI engine…</p>
+        </div>
+
+        <div class="how">
+          <h2>How it works</h2>
+          <ol>
+            <li><b>Paste</b> your long video link</li>
+            <li><b>AI analyzes</b> transcript, hooks &amp; emotions</li>
+            <li><b>Download</b> ranked clips with viral scores</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PROCESSING -->
+      <section class="screen" id="screen-processing">
+        <div class="processing">
+          <div class="orb"></div>
+          <h2>AI is working…</h2>
+          <p class="subtitle" id="processingNote">Real status from the processing engine — no fake progress.</p>
+          <ul class="stages" id="stages"></ul>
+          <button class="btn ghost" id="cancelBtn" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <!-- RESULTS / CLIPS -->
+      <section class="screen" id="screen-clips">
+        <h2 class="screen-title">Your Clips</h2>
+        <p class="subtitle" id="clipsSubtitle">Generated clips will appear here.</p>
+        <button class="btn primary full" id="downloadAllBtn" type="button" hidden>DOWNLOAD ALL CLIPS</button>
+        <div class="clip-list" id="clipList"></div>
+        <div class="empty" id="clipsEmpty">
+          <span>🎬</span>
+          <p>No clips yet.<br />Paste a video link on Home and generate your first batch.</p>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="screen" id="screen-projects">
+        <h2 class="screen-title">My Projects</h2>
+        <p class="subtitle">Recent videos and processing jobs on this device.</p>
+        <div class="project-list" id="projectList"></div>
+        <div class="empty" id="projectsEmpty">
+          <span>📁</span>
+          <p>No projects yet.</p>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="screen" id="screen-profile">
+        <h2 class="screen-title">Profile</h2>
+        <div class="card profile-card">
+          <div class="avatar big-avatar">S</div>
+          <div>
+            <strong>Siddhesh</strong>
+            <small>Creator plan</small>
+          </div>
+        </div>
+        <div class="card">
+          <div class="stat-row"><span>Credits remaining</span><strong id="profileCredits">50</strong></div>
+          <div class="stat-row"><span>Projects</span><strong id="profileProjects">0</strong></div>
+          <div class="stat-row"><span>Clips generated</span><strong id="profileClips">0</strong></div>
+          <div class="stat-row"><span>AI engine</span><strong id="profileEngine">Checking…</strong></div>
+        </div>
+        <div class="card">
+          <h3>Setup</h3>
+          <p class="hint">Real clipping runs on the VIRALCUT backend with a Klap API key.
+            Deploy <code>server.js</code>, set <code>KLAP_API_KEY</code>, then put the backend
+            URL in <code>config.js</code>. Full steps are in the README.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- EDITOR SHEET -->
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+    <section class="sheet" id="editorSheet" hidden aria-label="Clip editor">
+      <div class="sheet-handle"></div>
+      <h3>Edit clip</h3>
+      <div class="editor-preview">
+        <img id="editorThumb" alt="Clip preview" />
+        <p class="editor-hook" id="editorHookPreview">Your hook text</p>
+        <p class="editor-caption" id="editorCaptionPreview">Animated captions appear here</p>
+      </div>
+      <label class="field-label" for="hookText">Hook text</label>
+      <input id="hookText" type="text" maxlength="80" placeholder="Type a scroll-stopping hook" />
+      <label class="field-label">Caption style</label>
+      <div class="chips" data-group="editorStyle">
+        <button type="button" data-value="bold" class="selected">Bold</button>
+        <button type="button" data-value="minimal">Minimal</button>
+        <button type="button" data-value="highlight">Highlight</button>
+        <button type="button" data-value="podcast">Podcast</button>
+      </div>
+      <p class="hint">Caption style and hook are saved with the clip. Re-rendering with new
+        settings happens on export when the backend is connected.</p>
+      <button class="btn primary full" id="editorSaveBtn" type="button">Save changes</button>
+      <button class="btn ghost full" id="editorCloseBtn" type="button">Close</button>
+    </section>
+
+    <nav class="bottom-nav">
+      <button type="button" data-nav="home" class="active"><span>🏠</span>Home</button>
+      <button type="button" data-nav="projects"><span>📁</span>Projects</button>
+      <button type="button" data-nav="clips"><span>🎬</span>Clips</button>
+      <button type="button" data-nav="profile"><span>👤</span>Profile</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

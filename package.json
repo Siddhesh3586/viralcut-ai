@@ -1,0 +1,1 @@
+{"description":"VIRALCUT AI — automatic video clipping platform (mobile-first frontend + Klap API backend)","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"viralcut-ai","scripts":{"start":"node server.js"},"version":"1.0.0"}
