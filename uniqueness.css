@@ -1,0 +1,20 @@
+/* UNIQUE IDENTITY: Mobile Clip Editor — black, hot orange, diagonal cuts, timeline ticks. */
+:root{--bg:#0a0908;--panel:#161210;--panel2:#1f1915;--line:#3d2c22;--text:#fff6ea;--muted:#c9b299;--signal:#ff4b1f;--amber:#ffb224;--radius:10px}
+body{background:#0a0908}
+body::before{background:linear-gradient(115deg,rgba(255,75,31,.18) 0 18%,transparent 18.2%),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,178,36,.045) 46px 47px);animation:none;inset:0}
+body::after{display:none}
+.phone{border-left:2px solid #ff4b1f;border-right:2px solid #3d2c22;background:linear-gradient(180deg,#100d0b,#0a0908)}
+.app-header{border-bottom:2px solid #ff4b1f;background:#0a0908f5;backdrop-filter:none}
+.logo{font-weight:950;letter-spacing:-.04em;text-transform:uppercase;transform:skewX(-6deg)}
+.logo span{color:#ff4b1f}
+.eyebrow{color:#ffb224;letter-spacing:.22em;font-family:var(--mono);font-size:10px}
+h1{font-weight:950;letter-spacing:-.045em;text-transform:uppercase;line-height:.98}
+.grad{background:none!important;color:#ff4b1f;-webkit-text-fill-color:#ff4b1f}
+.card{border-radius:10px!important;border:1px solid #3d2c22;border-top:4px solid #ff4b1f;background:#161210;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.chips button{border-radius:4px!important;transform:skewX(-8deg);font-family:var(--mono)}
+.chips button.selected{background:#ff4b1f!important;color:#fff!important;border-color:#ff4b1f!important}
+.btn{border-radius:6px!important;text-transform:uppercase;letter-spacing:.06em;font-weight:900}
+input{border-radius:6px!important;background:#0a0908!important;border:1.5px solid #574033!important}
+.credits{border-radius:4px!important;background:#2a140c;color:#ffb224;font-family:var(--mono)}
+.desktop-note h2{transform:skewX(-6deg);text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
